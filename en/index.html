@@ -216,9 +216,9 @@ header .ow-emblem{display:none}
         var d = ((e.published && e.published.$t) || '').slice(0, 10).split('-');
         var date = d.length === 3 ? (+d[2]) + ' ' + months[(+d[1]) - 1] + ' ' + d[0] : '';
         if (mode === 'list') {
-          out += '<li><a href="../' + link + '">' + iso(esc(title)) + '</a> <span class="note">' + date + '</span></li>';
+          out += '<li><a href="' + link + '">' + iso(esc(title)) + '</a> <span class="note">' + date + '</span></li>';
         } else {
-          out += '<a href="../' + link + '" target="_blank" rel="noopener"><strong>' + iso(esc(title)) +
+          out += '<a href="' + link + '" target="_blank" rel="noopener"><strong>' + iso(esc(title)) +
                  '</strong><span>' + date + '</span></a>';
         }
       }
