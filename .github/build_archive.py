@@ -16,11 +16,11 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://msalah3003-blip.github.io/history-civilizations"
-SKIP = {"archive.html", "index.html"}
+SKIP = {"archive.html", "index.html", "404.html", "all-pages.html"}
 
 STYLE = """
 body{margin:0;background:#fbfaf8;color:#1d1d1f;font-family:"Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;line-height:1.9}
-main{max-width:820px;margin:0 auto;padding:32px 20px 64px}
+main{max-width:820px;margin:0 auto;padding:200px 20px 64px}
 h1{font-size:1.7rem;line-height:1.6;margin:0 0 10px}
 h2{font-size:1.2rem;margin:36px 0 12px;color:#111}
 p{margin:0 0 16px;font-size:1.05rem}
@@ -52,6 +52,9 @@ def main():
         name = os.path.basename(p)
         if name in SKIP:
             continue
+        body = open(p, encoding="utf-8", errors="replace").read()
+        if "<h1" not in body and 'rel="canonical"' not in body:
+            continue  # مش مقال
         title, desc = page_meta(p)
         if not title:
             continue
