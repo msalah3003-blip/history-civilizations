@@ -1,0 +1,92 @@
+name: "pages: remove one noindex, add the two missing h1s"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply the three fixes
+        run: |
+          python3 - <<'PYEOF'
+          import re
+
+          HEAD_ONLY = {'meta','title','link','style','script','base','noscript'}
+
+          def ensure_body_and_h1(s, h1_text):
+              changed = []
+              if not re.search(r'<body[\s>]', s, re.I):
+                  m = re.search(r'<html[^>]*>', s, re.I)
+                  if not m:
+                      return s, 'no html tag'
+                  pos = m.end()
+                  if re.match(r'\s*<head[\s>]', s[pos:], re.I):
+                      pos += re.match(r'\s*<head[\s>]', s[pos:], re.I).end()
+                  tag = re.compile(r'<([a-zA-Z][\w-]*)\b')
+                  inserted = False
+                  while True:
+                      tm = tag.search(s, pos)
+                      if not tm:
+                          break
+                      name = tm.group(1).lower()
+                      if name in HEAD_ONLY:
+                          if name in ('style','script','title','noscript'):
+                              close = re.compile(r'</%s\s*>' % name, re.I).search(s, tm.end())
+                              if not close:
+                                  break
+                              pos = close.end()
+                          else:
+                              gt = s.find('>', tm.end())
+                              if gt < 0:
+                                  break
+                              pos = gt + 1
+                          continue
+                      s = s[:tm.start()] + '</head><body>\n<h1 dir="rtl" style="font-size:1.6rem;margin:0 0 12px;color:#16202b">' + h1_text + '</h1>\n' + s[tm.start():]
+                      inserted = True
+                      changed.append('body+h1 before ' + name)
+                      break
+                  if not inserted:
+                      return s, 'no body start found'
+              else:
+                  if re.search(r'<h1[\s>]', s, re.I):
+                      return s, 'already has h1'
+                  m = re.search(r'<body[^>]*>', s, re.I)
+                  s = s[:m.end()] + '\n<h1 dir="rtl" style="font-size:1.6rem;margin:0 0 12px;color:#16202b">' + h1_text + '</h1>' + s[m.end():]
+                  changed.append('h1 only')
+              return s, ','.join(changed)
+
+          # 1) drop the noindex from the article that is also in two sitemaps
+          p = 'arsenal-real-madrid-fastest-2-0.html'
+          s = open(p, encoding='utf-8').read()
+          new = re.sub(r'\s*<meta[^>]+name=["\']robots["\'][^>]*content=["\']noindex[^"\']*["\'][^>]*>', '', s, count=1, flags=re.I)
+          print(p, 'noindex removed' if new != s else 'no robots meta found')
+          if new != s:
+              open(p, 'w', encoding='utf-8').write(new)
+
+          # 2) and 3) the two pages with no H1
+          for p, text in [('index.html', '\u062a\u0627\u0631\u064a\u062e \u0648\u062d\u0636\u0627\u0631\u0627\u062a'),
+                          ('archive.html', '\u0641\u0647\u0631\u0633 \u0643\u0644 \u0627\u0644\u0645\u0642\u0627\u0644\u0627\u062a')]:
+              s = open(p, encoding='utf-8').read()
+              new, why = ensure_body_and_h1(s, text)
+              print(p, '->', why)
+              if new != s:
+                  open(p, 'w', encoding='utf-8').write(new)
+
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "pages: drop the noindex on the sitemap article, add the two missing h1s"
+            git push
+          fi
