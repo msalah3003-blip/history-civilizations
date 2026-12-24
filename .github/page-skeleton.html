@@ -1,80 +1,62 @@
 <!--
   ============================================================
   ده القالب اللي أي صفحة جديدة تتنسخ منه. متكتبش صفحة من برّه.
-  الشريط (ow-lang) والوسوم (hreflang) موجودين جاهزين - متشيلهمش.
-  بدّل {{العنوان}} و{{الوصف}} و{{URL}}، وبعدها اكتب نص المقال مكان
-  السطر اللي مكتوب عليه "اكتب نص المقال هنا".
+  بدّل {{العنوان}} و{{الوصف}} و{{URL}}، وحط صورة حقيقية مرخّصة في
+  مكان .ahero (وغيّر سطر الكريديت تحتها)، وبعدها اكتب نص المقال
+  مكان السطر اللي مكتوب عليه "اكتب نص المقال هنا".
+  الـ CSS والفوتر وبلوك الاشتراك جزء من النظام الموحّد — متشيلهمش.
   الملف ده مش منشور على الموقع: مكانه .github فمش بيظهر للزائر.
   ============================================================
 -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script>(function(s){s.dataset.zone='12515460',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="https://msalah3003-blip.github.io/assets/brand/favicon-180.png">
-
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{العنوان}} · عالم واحد</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{العنوان}} · تاريخ وحضارات · عالم واحد</title>
 <meta name="description" content="{{الوصف}}">
-<style>
-body{margin:0;background:#fbfaf8;color:#1d1d1f;font-family:"Noto Naskh Arabic","Segoe UI",system-ui,sans-serif;line-height:1.9}
-main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
-h1{font-size:1.7rem;line-height:1.6;margin:0 0 24px}
-h3{font-size:1.15rem;margin:32px 0 10px;color:#111}
-p{margin:0 0 16px;font-size:1.05rem}
-ul{padding-right:22px;margin:0 0 18px}
-li{margin-bottom:8px}
-a{color:#0b57d0;word-break:break-word}
-footer{margin-top:40px;padding-top:18px;border-top:1px solid #e3e0da;font-size:.9rem;color:#666}
-</style>
 <link rel="canonical" href="{{URL}}">
-<link rel="alternate" hreflang="ar" href="{{URL}}">
-<link rel="alternate" hreflang="x-default" href="{{URL}}">
+<meta property="og:title" content="{{العنوان}}">
+<meta property="og:description" content="{{الوصف}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="assets/photos/band1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/design.css?v=5">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/favicon-180.png">
+<script>(function(s){s.dataset.zone='12515473',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515478',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515479',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script><script>(function(s){s.dataset.zone='12515480',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </head>
-<body>
-<div class="ctastrip"><div class="wrap"><p>الحكاية كاملة على قناة تاريخ وحضارات، وكل حلقة جديدة بتنزل هناك قبل ما تلاقيها هنا. <a href="https://www.youtube.com/@TarikhHikaya?sub_confirmation=1" target="_blank" rel="noopener">افتح القناة</a></p></div></div>
-
-<nav class="ow-lang" aria-label="Language" dir="rtl" style="padding:10px 16px;font:14px/1.6 system-ui,sans-serif;text-align:center;background:#eef3f5;color:#1a1a1a;border-bottom:1px solid #dbe4e8"><span class="ow-lang-on" aria-current="true" style="font-weight:700">العربية</span> · <span style="color:#5a6b70">النسخة الإنجليزية لسه مش موجودة</span></nav>
-<main>
-  <article>
-    <h1>{{العنوان}}</h1>
-    <p class="lead">{{الوصف}}</p>
-    <!-- اكتب نص المقال هنا، وحافظ على {{...}} اللي فوق لحد ما تبدّلها -->
-<!-- AD SLOT: 300x250 — حرّكه في نص المقال بعد أول تلت المحتوى -->
-<div class="ad-slot ad-slot-in-article" data-ad-slot="in-article" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+<body class="site-history">
+<header class="nav"><div class="wrap">
+ <a class="brand" href="./"><span class="dot"></span> تاريخ وحضارات</a>
+ <nav><a href="#start">ابدأ من هنا</a><a href="#articles">المقالات</a><a href="#more">كل الحكايات</a><a href="archive.html">الفهرس</a><a class="btn primary" style="padding:9px 16px;font-size:14px" href="https://www.youtube.com/@TarikhHikaya?sub_confirmation=1" target="_blank" rel="noopener">اشترك</a></nav>
+</div></header>
+<main id="main">
+ <div class="ahero"><img src="assets/photos/band1.jpg" alt="صورة حقيقية مرخّصة بتوري موضوع المقال" width="1600" height="760" loading="eager" decoding="async"><span class="credit">اسم المصوّر · الرخصة</span></div>
+ <article>
+  <h1>{{العنوان}}</h1>
+  <p class="lead">{{الوصف}}</p>
+  <!-- اكتب نص المقال هنا، وحافظ على {{...}} اللي فوق لحد ما تبدّلها -->
+<div class="ad"><script>
   atOptions = { 'key' : '8447dd9fe112fc63f9d6cfebd56a6566', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/8447dd9fe112fc63f9d6cfebd56a6566"></script></div>
-  </article>
-<!-- AD SLOT 2 (قبل آخر المحتوى) — تاج Adsterra حرفي (document.write وقت التحميل) -->
-<div class="ad-slot ad-slot-b" data-ad-slot="b" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+<div class="ad"><script>
   atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
-<div class="ctaend">
-  <h2>الحلقة دي على يوتيوب</h2>
-  <p>نفس الحكاية بالصوت والصور، ومعاها تفاصيل بتتشال من النسخة المكتوبة عشان تفضل قصيرة.</p>
-  <a class="btn primary" href="https://www.youtube.com/@TarikhHikaya?sub_confirmation=1" target="_blank" rel="noopener">اسمع الحلقة على القناة</a>
-</div>
-<!-- AD SLOT 1 (بعد أول تلت المحتوى) — تاج Adsterra حرفي (document.write وقت التحميل) -->
-<div class="ad-slot ad-slot-a" data-ad-slot="a" style="text-align:center;margin:18px 0;overflow:hidden"><script>
-  atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
+  <div class="substrip"><p>الحلقات كلها على قناة «تاريخ وحضارات» — اشترك وتابع الجديد.</p><a class="btn primary" href="https://www.youtube.com/@TarikhHikaya?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></div>
+ </article>
 </main>
-<footer>نُشر في قناة تاريخ وحضارات — المصدر مذكور في نهاية المقال.<div class="ctafoot">
-  <p><b>تاريخ وحضارات</b> — الأمم من فجر التاريخ للنهاردة. الحلقات كلها على القناة، وكل جديدة بتبدأ هناك.</p>
-  <a class="btn primary" href="https://www.youtube.com/@TarikhHikaya?sub_confirmation=1" target="_blank" rel="noopener">قناة تاريخ وحضارات</a>
-  <p style="margin-top:12px"><a href="https://tarikh-hadarat.blogspot.com/">مدونة تاريخ وحضارات — الشرح الكامل بالصور والجداول</a></p>
-</div>
-<!-- AD SLOT 3 (الفوتر — ديسكتوب بس) — تاج Adsterra حرفي (document.write وقت التحميل) -->
-<div class="ad-slot ad-slot-footer" data-ad-slot="footer" style="text-align:center;margin:18px 0;overflow:hidden"><script>
+<footer><div class="wrap"><a href="https://tarikh-hadarat.blogspot.com/">مدونة تاريخ وحضارات</a><a href="https://www.youtube.com/@TarikhHikaya">القناة</a><a href="archive.html">الفهرس</a><a href="credits.html">مصادر الصور</a><p class="fine">الصور من ويكيميديا كومنز برخص حرة، ومصدر كل صورة ورخصتها في صفحة «مصادر الصور». آخر تحديث: {{التاريخ}}.</p></div></footer>
+<div class="ad"><script>
   atOptions = { 'key' : '8ea432186d9eb9fa57b73ae557cb0fe2', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
 </script>
 <script data-cfasync="false" src="https://bauval.org/22/8ea432186d9eb9fa57b73ae557cb0fe2"></script></div>
-</footer>
+<script src="assets/design.js" defer></script>
 </body>
 </html>
