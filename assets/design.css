@@ -146,3 +146,6 @@ table td,table th{border-color:var(--line)!important}
 .substrip .btn{flex:none}
 body{background:var(--bg)}
 @media (max-width:640px){.substrip{justify-content:center;text-align:center}}
+
+img[src*="og-1200x630"],img[src*="/brand/"]{display:none!important}
+.ahero .credit{z-index:5}
