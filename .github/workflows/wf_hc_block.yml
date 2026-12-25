@@ -1,0 +1,85 @@
+# Hand-run: puts the verification block above the articles section on the homepage.
+name: history check block
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert above the articles section
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          BLOCK = """
+          <h2>إزاي أعرف إن الحكاية التاريخية دي صح؟</h2>
+
+          <p>التاريخ مش رواية بنصدّقها لأنها مقنعة، هو شيء مادي اتلقى في مكان، واتسجل في مؤسسة، واتنشر في نسخة تقدر تفتحها. أربع خطوات بتخلّيك تعرف الفرق في دقايق:</p>
+
+          <p><b>الأولى: دوّر على الشيء المادي.</b> لوح، أو نقش على حجر، أو وثيقة، أو نسخة محفوظة. لو الحكاية ملهاش شيء تشهد عليها، دي حكاية مش تاريخ.</p>
+
+          <p><b>التانية: افتح سجل القطعة في المؤسسة نفسها.</b> سجل المتحف بيقول رقم القطعة، ومكان لقاها، وتاريخها التقريبي، ومين اللي نشرها. السجل ده هو اللي بيفرق بين «قطعة في متحف» و«صورة على الإنترنت».</p>
+
+          <p><b>التالتة: شوف مين نشر النسخة اللي بتقراها.</b> النسخة الرقمية ليها مؤسسة مسؤولة، واسمها مكتوب تحتها. لو مفيش اسم مؤسسة، مفيش نسخة تتكتب في مصدر.</p>
+
+          <p><b>الرابعة: قارن مصدرين مستقلين.</b> لو اتنين بيقولوا نفس الكلام، واحد منهم ناقل عن التاني، يبقى عندك مصدر واحد مش اتنين. المستقل هو اللي بيوصل لنفس النتيجة من دليل تاني.</p>
+
+          <p>ولو حكاية عدّت الخطوات دي، تبقى قابلة للنقاش. ولو وقعت في واحدة، بنقول عليها «غير متحققة» بدل ما نقدّمها كتاريخ.</p>
+
+          <h2>أنواع الدليل وإيه اللي بيثبت كل نوع</h2>
+
+          <table border="1" cellpadding="6" cellspacing="0">
+          <thead><tr><th>نوع الدليل</th><th>بيثبت إيه</th><th>إزاي تتأكد منه</th><th>مثال مفتوح</th></tr></thead>
+          <tbody>
+          <tr><td>أثر في متحف</td><td>إن الحاجة موجودة، وشكلها إيه، وتاريخها التقريبي</td><td>سجل القطعة في موقع المتحف: رقمها، ومكان لقاها، ومادتها</td><td><a href="https://www.britishmuseum.org/collection/object/Y_EA24">حجر رشيد في سجل المتحف البريطاني</a></td></tr>
+          <tr><td>لوح أو نقش في فهرس أكاديمي</td><td>إن النص اتقرا، وفين القطعة دلوقتي، ومين نشرها</td><td>فهرس بيدّي رقم القطعة ومتحفها وصورتها بترخيص واضح</td><td><a href="https://cdli.mpiwg-berlin.mpg.de/search">فهرس الألواح المسمارية CDLI</a></td></tr>
+          <tr><td>وثيقة أو نسخة محفوظة</td><td>إن النص اللي بتقراه هو النص اللي اتكتب فعلًا</td><td>رقم الوثيقة في فهرس المؤسسة، والنسخة الرقمية موقّعة باسمها</td><td>مكتبة الكونجرس ومكتبات الجامعات، ولينك كل واحدة في آخر المقالة اللي بتستشهد بيها</td></tr>
+          </tbody>
+          </table>
+
+          <h2>المصادر وتاريخ التحقق</h2>
+
+          <p>المصدرين المفتوحين في الجدول اتأكدت منهم مباشرة يوم 25 ديسمبر 2026: سجل حجر رشيد في المتحف البريطاني بيعرض نوع القطعة وتاريخها (196 قبل الميلاد) ومادتها، وفهرس CDLI بيعرض أرقام القطع ومتاحفها وتراخيص صورها.</p>
+
+          <p>والقاعدة اللي ماشيين عليها في القسم: أي رقم أو تاريخ مالقاش له سجل مؤسسي بيتشال، حتى لو شكله صح. الحكاية اللي من غير أثر مش بنقدّمها كتاريخ.</p>
+
+          <p>ولو عايز تشوف باقي شغلنا على المواقع والقنوات، ده <a href="https://msalah3003-blip.github.io/ala-ras-kol-daqiqa/">الموقع الرئيسي</a>.</p>
+          """
+          m = re.match(r'\s*<h2>(.*?)</h2>\s*', BLOCK, re.S)
+          title, rest = m.group(1), BLOCK[m.end():]
+          sec = ('<section class="band" id="check"><div class="wrap">\n'
+                 ' <div class="sec-head"><span class="num">\u0660\u0660 / \u0627\u0644\u062a\u062d\u0642\u0642</span><h2>%s</h2></div>\n%s\n'
+                 '</div></section>\n' % (title, rest))
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          if 'id="check"' in s:
+              print('already inserted')
+          else:
+              a = '<section class="band" id="articles">'
+              if s.count(a) != 1:
+                  print('::error::anchor count %d' % s.count(a))
+                  raise SystemExit(1)
+              open(p, 'w', encoding='utf-8').write(s.replace(a, sec + a, 1))
+              print('inserted')
+          PY
+      - name: Commit and push
+        run: |
+          set -uo pipefail
+          git config user.name "news-property"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A index.html
+          if git diff --cached --quiet; then echo "nothing staged"; exit 0; fi
+          git commit -m "[agent-01MAF4N09QRP0YYR0RX94ECTFT][web] homepage: the verification block above the articles, first screen is the answer"
+          for i in $(seq 1 10); do
+            git fetch -q origin main
+            if git rebase origin/main >/dev/null 2>&1; then
+              if git push origin HEAD:main; then echo "pushed on attempt $i"; git log -1 --format='%H %s'; exit 0; fi
+            else
+              git rebase --abort >/dev/null 2>&1 || true
+            fi
+            sleep 8
+          done
+          echo "::error::push failed"; exit 1
