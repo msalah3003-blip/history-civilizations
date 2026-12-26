@@ -73,3 +73,6 @@
 - zenobia.html — HQ_l-itGuAs · Britannica
 - ain-jalut.html — iGV27Ufp5x4 · Britannica
 - ibn-khaldun.html — 0t7MxXkq5Cw · Britannica
+- ibn-battuta.html — NFT-17yRm40 · Britannica
+- ibn-al-nafis.html — OoEkdlxy6gU · Britannica
+- ibn-rushd.html — rFXz08_z2E0 · Britannica
