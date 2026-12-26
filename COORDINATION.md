@@ -82,3 +82,5 @@
 - deir-simeon.html — dVDM3SGiljU · Britannica
 - hatshepsut-punt.html — T-VikEwz8T0 · Britannica
 - columbus.html — pea87BKOpec · Britannica
+- ibn-fadlan.html — vgQs-0Bj0X0 · Encyclopaedia Iranica
+- shajar-al-durr.html — 9TnRfwa2Gdg · World History Encyclopedia
