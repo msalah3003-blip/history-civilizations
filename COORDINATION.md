@@ -63,3 +63,7 @@
 - tenochtitlan.html — 0GGMP34Y3a4 · مصادر: UNESCO 412 · Britannica
 - petra.html — LoBKDOtqaVo · مصدر: UNESCO 326
 - al-jazari-elephant-clock.html — 39K3ftT6sN4 · مصدر: Britannica
+- pharaohs-canal.html — 1ZCalm8UnCI · Britannica Suez Canal
+- mansa-musa-gold.html — 5WI8tFG6Opw · Britannica Mūsā I
+- antikythera-mechanism.html — AtmUOzwjOUs · Britannica Antikythera
+- inca-quipu.html — PjN6THtcoXQ · Britannica Quipu
