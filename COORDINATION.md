@@ -76,3 +76,6 @@
 - ibn-battuta.html — NFT-17yRm40 · Britannica
 - ibn-al-nafis.html — OoEkdlxy6gU · Britannica
 - ibn-rushd.html — rFXz08_z2E0 · Britannica
+- al-biruni.html — YhpEPRLy1WA · MacTutor
+- nefertiti.html — RXi0labiFIA · Britannica
+- sahure-pyramid.html — hf2_CyqPm2s · Britannica
