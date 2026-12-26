@@ -67,3 +67,6 @@
 - mansa-musa-gold.html — 5WI8tFG6Opw · Britannica Mūsā I
 - antikythera-mechanism.html — AtmUOzwjOUs · Britannica Antikythera
 - inca-quipu.html — PjN6THtcoXQ · Britannica Quipu
+- al-khwarizmi.html — lVj88Uo7S0w · Britannica
+- ibn-al-haytham.html — u1NCzJbVt-w · Britannica
+- al-idrisi-map.html — VtV1vQccz8Y · Britannica
