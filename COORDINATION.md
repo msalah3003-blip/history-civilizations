@@ -70,3 +70,6 @@
 - al-khwarizmi.html — lVj88Uo7S0w · Britannica
 - ibn-al-haytham.html — u1NCzJbVt-w · Britannica
 - al-idrisi-map.html — VtV1vQccz8Y · Britannica
+- zenobia.html — HQ_l-itGuAs · Britannica
+- ain-jalut.html — iGV27Ufp5x4 · Britannica
+- ibn-khaldun.html — 0t7MxXkq5Cw · Britannica
