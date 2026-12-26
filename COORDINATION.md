@@ -79,3 +79,6 @@
 - al-biruni.html — YhpEPRLy1WA · MacTutor
 - nefertiti.html — RXi0labiFIA · Britannica
 - sahure-pyramid.html — hf2_CyqPm2s · Britannica
+- deir-simeon.html — dVDM3SGiljU · Britannica
+- hatshepsut-punt.html — T-VikEwz8T0 · Britannica
+- columbus.html — pea87BKOpec · Britannica
