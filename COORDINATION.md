@@ -58,3 +58,8 @@
 [2026-12-26T10:48Z] [publish] [sitemap.xml] [edit] ضفت 6 لينك ناقص من الخريطة.
 [2026-12-26T10:58Z] [publish] [inca-why-it-ended.html] [add] مقال من A-09 اتنشر زي ما وصل (ملف مستقل)، واتربط في فهرس القسم واتسجل في الخريطة — الربط شرط مش اختياري.
 [2026-12-26T11:27Z] [publish] [ottoman-empire.html, world-war-one.html] [add] مقالين من A-09 اتنشروا زي ما وصلوا، واتربطوا في الفهرس وفي الخريطة.
+
+## 2026-12-26 — A-14
+- tenochtitlan.html — 0GGMP34Y3a4 · مصادر: UNESCO 412 · Britannica
+- petra.html — LoBKDOtqaVo · مصدر: UNESCO 326
+- al-jazari-elephant-clock.html — 39K3ftT6sN4 · مصدر: Britannica
