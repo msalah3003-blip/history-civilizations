@@ -46,8 +46,16 @@ jobs:
               s = open(path, encoding='utf-8', errors='surrogateescape').read()
               m = DESC.search(s)
               if not m:
-                  print('NO-META %s' % path)
-                  missing.append(path)
+                  # 2026-12-28: these pages never had a description tag at all. Insert one after
+                  # <title> instead of skipping the page.
+                  if '<title>' not in s:
+                      print('NO-META %s' % path)
+                      missing.append(path)
+                      continue
+                  s = re.sub(r'(</title>)', r'\1\n<meta name="description" content="%s">' % desc.replace('\\', '\\\\').replace('"', '&quot;'), s, count=1)
+                  open(path, 'w', encoding='utf-8', errors='surrogateescape').write(s)
+                  changed += 1
+                  expected[path] = desc
                   continue
               out = DESC.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), s, count=1)
               out = OGD.sub(lambda x: x.group(1) + x.group(2) + desc + x.group(2), out, count=1)
