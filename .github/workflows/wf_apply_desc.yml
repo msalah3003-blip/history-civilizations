@@ -65,6 +65,39 @@ jobs:
               print('not every page landed in range - stopping before the commit')
               sys.exit(1)
           PY
+      - name: Replace raw link text with a description
+        # main, 2026-12-28 16:32: 28 links on history-civilizations show the URL itself as the link
+        # text. The map in .github/links.json carries the descriptive text for each one. Optional:
+        # a repo without the file skips this step.
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+
+          if not os.path.isfile('.github/links.json'):
+              print('no .github/links.json, skipping')
+              raise SystemExit(0)
+          items = json.load(open('.github/links.json', encoding='utf-8'))
+          fixed = skipped = 0
+          for it in items:
+              path = it['page']
+              if not os.path.isfile(path):
+                  print('MISSING %s' % path)
+                  skipped += 1
+                  continue
+              s = open(path, encoding='utf-8', errors='surrogateescape').read()
+              url = re.escape(it['url'])
+              # the anchor whose visible text is the url itself
+              pat = re.compile(r'(<a\b[^>]*href=["\']' + url + r'["\'][^>]*>)\s*' + url + r'\s*(</a>)')
+              new, n = pat.subn(lambda m: m.group(1) + it['text'] + m.group(2), s, count=1)
+              if n:
+                  open(path, 'w', encoding='utf-8', errors='surrogateescape').write(new)
+                  fixed += 1
+              else:
+                  print('NO-MATCH %s %s' % (path, it['url']))
+                  skipped += 1
+          print('raw links fixed: %d | skipped: %d' % (fixed, skipped))
+          PY
+
       - name: Commit
         run: |
           git config user.name "agent-01MAVAQEGFY027E91946DHW2GY"
