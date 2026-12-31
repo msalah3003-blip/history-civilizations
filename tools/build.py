@@ -36,6 +36,11 @@ build.py — مولّد صفحات history-civilizations من بيانات ال�
 3. **صفر صفحة بصفر مصدر:** سجل من غير `sources` ميتولّدش، بيرجع في قائمة «محتاج مصدر».
 4. يشتغل على أي قناة بتغيير `--site` و`--channel` في الإعداد.
 
+**قاعدة الأبعاد (main ١١:٠٦م ٣١/١٢):** أي بعد مكتوب في الميتا بيتقري من الملف نفسه
+(`PIL` على `--root/<مسار الصورة>`)، مش بيتكتب بالإيد. أول نسخة كتبت ١٢٠٠×٦٣٠ لصورة
+١٦٠٠×٣٨٤، والنتيجة إن كارد واتساب وتويتر بيقصّوا غلط — والمكان ده هو اللي الجمهور
+بيوصل منه. ولو الصورة مش موجودة، المولّد بيرفض الصفحة بدل ما يكتب أبعاد مخترعة.
+
 الخروج
 ------
 كود 0 لو نجح (حتى لو بعض السجلات اتخطت)، وكود 1 لو فيه سجل مالوش مصدر —
@@ -47,6 +52,11 @@ import json
 import os
 import re
 import sys
+
+try:
+    from PIL import Image
+except ImportError:  # المولّد بيقف بدل ما يكتب أبعاد غلط
+    Image = None
 
 # ---------- أدوات صغيرة ----------
 
@@ -68,13 +78,28 @@ def slug_ok(s: str) -> bool:
 class Template:
     """قالب مبني على صفحة موجودة، وبيتبدّل فيه المناطق بالعلامات اللي فيها."""
 
-    def __init__(self, text: str, site: str, channel: str, blog: str, yt: str, sub: str):
+    def __init__(self, text: str, site: str, channel: str, blog: str, yt: str, sub: str, root: str = "."):
+        self.root = root
         self.text = text
         self.site = site.rstrip("/")
         self.channel = channel
         self.blog = blog
         self.yt = yt
         self.sub = sub
+
+    def image_size(self, rel: str):
+        """أبعاد الصورة من الملف نفسه — مش مكتوبة بالإيد (main ١١:٠٦م).
+
+        الميتا اللي فيها أبعاد غلط بتقص الكارد على واتساب وتويتر. فبنقرا الملف.
+        لو الصورة مش موجودة أو مش صورة، بنرفض الصفحة بدل ما نكتب أبعاد مخترعة.
+        """
+        if Image is None:
+            raise SystemExit("PIL مش متاح — مش هقدر أقرا أبعاد الصورة، ومش هكتبها بالتخمين")
+        path = os.path.join(self.root, rel)
+        if not os.path.exists(path):
+            raise LookupError(rel)
+        with Image.open(path) as im:
+            return im.size
 
     def _sub(self, pattern: str, repl: str, count: int = 0, flags=re.S) -> None:
         new, n = re.subn(pattern, lambda m: repl, self.text, count=count, flags=flags)
@@ -147,9 +172,24 @@ class Template:
         if hero.get("img"):
             # الهيرو بنسبة القالب 1600x760. صورة بنسبة غلط تتصلّح في الصورة نفسها،
             # مش بـCSS (main ١٠:٥١م) — فمفيش كلاس contain هنا.
+            try:
+                w, h = self.image_size(hero["img"])
+            except LookupError:
+                raise SystemExit("الصورة مش موجودة في الريبو: %s — مقاسها مش معروف" % hero["img"])
+            hero_alt = hero.get("alt") or title
             t = re.sub(r'<div class="ahero"><img src="[^"]*" alt="[^"]*"',
-                       '<div class="ahero"><img src="%s" alt="%s"' % (esc(hero["img"]), esc(hero.get("alt", title))),
+                       '<div class="ahero"><img src="%s" alt="%s"' % (esc(hero["img"]), esc(hero_alt)),
                        t, count=1)
+            # (ج) width/height في الوسم = أبعاد الملف الحقيقية، مش أبعاد القالب
+            t = re.sub(r'(<div class="ahero"><img[^>]*?)width="\d+" height="\d+"',
+                       lambda m: '%swidth="%d" height="%d"' % (m.group(1), w, h), t, count=1)
+            # (أ) و(ب) أبعاد الـog والـalt — من الملف ومن العنوان
+            t = re.sub(r'<meta property="og:image:width" content="[^"]*">',
+                       '<meta property="og:image:width" content="%d">' % w, t, count=1)
+            t = re.sub(r'<meta property="og:image:height" content="[^"]*">',
+                       '<meta property="og:image:height" content="%d">' % h, t, count=1)
+            t = re.sub(r'<meta property="og:image:alt" content="[^"]*">',
+                       '<meta property="og:image:alt" content="%s">' % esc(hero_alt), t, count=1)
             if hero.get("credit"):
                 t = re.sub(r'<span class="credit">[^<]*</span>',
                            '<span class="credit">%s</span>' % esc(hero["credit"]), t, count=1)
@@ -238,11 +278,12 @@ def main() -> int:
     ap.add_argument("--blog", default="https://tarikh-hadarat.blogspot.com/")
     ap.add_argument("--yt", default="https://www.youtube.com/@TarikhHikaya")
     ap.add_argument("--sub", default="/go/sub/tarikhhikaya/")
+    ap.add_argument("--root", default=".", help="جذر الريبو (عشان يقرا أبعاد الصور من الملفات)")
     ap.add_argument("--check", action="store_true", help="اعرض اللي هيتعمل من غير ما تكتب")
     args = ap.parse_args()
 
     with open(args.template, encoding="utf-8") as f:
-        tpl = Template(f.read(), args.site, args.channel, args.blog, args.yt, args.sub)
+        tpl = Template(f.read(), args.site, args.channel, args.blog, args.yt, args.sub, args.root)
 
     records = load_records(args.records)
     if not records:
