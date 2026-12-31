@@ -124,6 +124,12 @@ class Template:
         t = re.sub(r'<meta name="description" content=".*?">',
                    '<meta name="description" content="%s">' % esc(desc), t, count=1, flags=re.S)
 
+        # 1ب) robots: كل صفحة المولّد بيطلعها لازم تكون قابلة للفهرسة (main ١١:٤٢م).
+        if 'name="robots"' not in t:
+            t = re.sub(r'(<meta name="viewport"[^>]*>)',
+                       lambda m: m.group(1) + '\n<meta name="robots" content="index,follow,max-image-preview:large">',
+                       t, count=1)
+
         # 2) canonical + hreflang (تلات أسطر: ar · x-default · ar تاني لو موجود)
         t = re.sub(r'<link rel="canonical" href="[^"]*">',
                    '<link rel="canonical" href="%s">' % url, t, count=1)
@@ -200,10 +206,35 @@ class Template:
         # 6) h1
         t = re.sub(r"<h1>.*?</h1>", "<h1>%s</h1>" % esc(title), t, count=1, flags=re.S)
 
-        # 7) صورة الأرتيكل (alt بس، الصورة نفسها مشروع-wide)
+        # 7) صورة الأرتيكل: الـalt من العنوان، والأبعاد من الملف.
+        #    لو الملف مش عندنا (الصورة برابط مطلق من ريبو تاني) بنشيل width/height
+        #    بدل ما نكتب أبعاد مخترعة — الصورة height:auto، فمفيش أثر بصري.
         t = re.sub(r'(<figure[^>]*><img src="[^"]*" alt=")[^"]*(")',
                    lambda m: m.group(1) + esc("عالم واحد — %s: %s" % (self.channel, title)) + m.group(2),
                    t, count=1)
+
+        def fix_figure(m):
+            tag = m.group(0)
+            src = re.search(r'src="([^"]+)"', tag)
+            if not src:
+                return tag
+            url = src.group(1)
+            rel = None
+            if url.startswith(self.site + "/"):
+                rel = url[len(self.site) + 1:]
+            elif not url.startswith("http"):
+                rel = url
+            size = None
+            if rel:
+                try:
+                    size = self.image_size(rel)
+                except LookupError:
+                    size = None
+            if size:
+                return re.sub(r'width="\d+" height="\d+"', 'width="%d" height="%d"' % size, tag, count=1)
+            return re.sub(r'\s+width="\d+"\s+height="\d+"', "", tag, count=1)
+
+        t = re.sub(r'<figure[^>]*><img[^>]*>', fix_figure, t, count=1)
 
         # 8) النص: بيتحط بين بلوك الاشتراك اللي في وسط المقال و<h3>المصادر</h3>.
         #    بلوك الاشتراك (data-ow-sub="intro") جزء من القالب وبيتفضل زي ما هو —
@@ -260,6 +291,49 @@ class Template:
 
 # ---------- السجلات ----------
 
+def add_to_sitemap(path: str, url: str, lastmod: str) -> bool:
+    """يضيف <url> للسايتماب لو مش موجود. بيرجع True لو ضاف."""
+    if not path or not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        txt = f.read()
+    if "<loc>%s</loc>" % url in txt:
+        return False
+    entry = "  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (url, lastmod)
+    idx = txt.rfind("</urlset>")
+    if idx < 0:
+        return False
+    new = txt[:idx] + entry + txt[idx:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
+    return True
+
+
+def add_to_index(path: str, url_path: str, title: str, label: str = " · عالم واحد") -> bool:
+    """يضيف سطر في all.html لو مش موجود (قائمة أبجدية بالعنوان)."""
+    if not path or not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        txt = f.read()
+    if 'href="%s"' % url_path in txt:
+        return False
+    row = '<li><a href="%s">%s%s</a></li>\n' % (url_path, title, label)
+    # الترتيب أبجدي: ندخل قبل أول سطر عنوانه «أكبر» من عنواننا
+    lines = txt.splitlines(keepends=True)
+    pos = None
+    for i, line in enumerate(lines):
+        m = re.search(r'<li><a href="[^"]+">([^<]+)</a></li>', line)
+        if m and m.group(1).strip() > (title + label).strip():
+            pos = i
+            break
+    if pos is None:
+        pos = len(lines)
+    lines.insert(pos, row)
+    with open(path, "w", encoding="utf-8") as f:
+        f.writelines(lines)
+    return True
+
+
 def load_records(path: str):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -279,6 +353,8 @@ def main() -> int:
     ap.add_argument("--yt", default="https://www.youtube.com/@TarikhHikaya")
     ap.add_argument("--sub", default="/go/sub/tarikhhikaya/")
     ap.add_argument("--root", default=".", help="جذر الريبو (عشان يقرا أبعاد الصور من الملفات)")
+    ap.add_argument("--sitemap", default="", help="مسار sitemap.xml في الريبو — المولّد بيضيف السطر بنفسه")
+    ap.add_argument("--index", default="", help="مسار all.html — المولّد بيضيف السطر في مكانه الأبجدي")
     ap.add_argument("--check", action="store_true", help="اعرض اللي هيتعمل من غير ما تكتب")
     args = ap.parse_args()
 
@@ -313,6 +389,13 @@ def main() -> int:
         else:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(page)
+            # الفهرس والسايتماب بيتحدثوا من المولّد نفسه — مش حد يفتكر يضيف بإيده
+            if args.sitemap:
+                if add_to_sitemap(args.sitemap, url, rec.get("date_modified") or rec.get("date_published", "")):
+                    print("  + سايتماب: %s" % slug)
+            if args.index:
+                if add_to_index(args.index, "/%s/%s.html" % (args.site.rstrip("/").split("/")[-1], slug), rec.get("title", "")):
+                    print("  + فهرس: %s" % slug)
         wrote.append(slug)
 
     print("اتكتب: %d · اتخطى (موجود ومكتمل): %d · محتاج مصدر: %d · سجل باظ: %d"
