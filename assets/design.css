@@ -150,3 +150,13 @@ body{background:var(--bg)}
 
 img[src*="og-1200x630"],img[src*="/brand/"]{display:none!important}
 .ahero .credit{z-index:5}
+
+/* 2026-12-31 (agent-01MAP51EY48N61DF7RB7W1BGC4, main 10:28):
+   عناوين h3 على ٧٥ صفحة كانت مش مقروءة: اللون #111 على خلفية غامقة (تباين ~1.1:1)،
+   وline-height 1.35 بيقطع أجزاء من خط Aref Ruqaa (السطر 25px والعنوان محتاج 36px).
+   القياس على صفحة قديمة: قبل rgb(17,17,17)/25px · بعد rgb(247,238,226)/36px. */
+article h3,
+main h3 {
+  color: #f7eee2;
+  line-height: 1.95;
+}
