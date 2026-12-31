@@ -145,6 +145,8 @@ class Template:
         # 5) الهيرو
         hero = rec.get("hero") or {}
         if hero.get("img"):
+            # الهيرو بنسبة القالب 1600x760. صورة بنسبة غلط تتصلّح في الصورة نفسها،
+            # مش بـCSS (main ١٠:٥١م) — فمفيش كلاس contain هنا.
             t = re.sub(r'<div class="ahero"><img src="[^"]*" alt="[^"]*"',
                        '<div class="ahero"><img src="%s" alt="%s"' % (esc(hero["img"]), esc(hero.get("alt", title))),
                        t, count=1)
